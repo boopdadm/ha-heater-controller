@@ -221,6 +221,8 @@ class HeaterControllerConfigFlow(SchemaConfigFlowHandler, domain=DOMAIN):
     options_flow = OPTIONS_FLOW
     options_flow_reloads = True
 
+    VERSION = 1
+
     def async_config_entry_title(self, options: Mapping[str, Any]) -> str:
         """Return config entry title."""
         return cast(str, options.get(CONF_NAME, ""))
