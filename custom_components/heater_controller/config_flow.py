@@ -52,7 +52,7 @@ class HeaterControllerConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     ) -> FlowResult:
         """Handle the initial step."""
         if user_input is not None:
-            # Store user input and proceed to next step
+            # Store user input and create entry
             return self.async_create_entry(
                 title=user_input["name"],
                 data=user_input,
@@ -60,28 +60,25 @@ class HeaterControllerConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
         return self.async_show_form(
             step_id="user",
-            data_schema=self.async_show_form(
-                step_id="user",
-                data_schema=vol.Schema(
-                    {
-                        vol.Required("name"): selector.TextSelector(),
-                        vol.Required(CONF_TEMP_SENSOR): selector.EntitySelector(
-                            selector.EntitySelectorConfig(
-                                domain=SENSOR_DOMAIN, device_class="temperature"
-                            )
-                        ),
-                        vol.Required(CONF_SWITCH): selector.EntitySelector(
-                            selector.EntitySelectorConfig(domain=SWITCH_DOMAIN)
-                        ),
-                        vol.Optional(CONF_POWER_SENSOR): selector.EntitySelector(
-                            selector.EntitySelectorConfig(
-                                domain=SENSOR_DOMAIN, device_class="power"
-                            )
-                        ),
-                        vol.Optional(CONF_WEATHER_ENTITY): selector.EntitySelector(
-                            selector.EntitySelectorConfig(domain=WEATHER_DOMAIN)
-                        ),
-                    }
-                ),
+            data_schema=vol.Schema(
+                {
+                    vol.Required("name"): selector.TextSelector(),
+                    vol.Required(CONF_TEMP_SENSOR): selector.EntitySelector(
+                        selector.EntitySelectorConfig(
+                            domain=SENSOR_DOMAIN, device_class="temperature"
+                        )
+                    ),
+                    vol.Required(CONF_SWITCH): selector.EntitySelector(
+                        selector.EntitySelectorConfig(domain=SWITCH_DOMAIN)
+                    ),
+                    vol.Optional(CONF_POWER_SENSOR): selector.EntitySelector(
+                        selector.EntitySelectorConfig(
+                            domain=SENSOR_DOMAIN, device_class="power"
+                        )
+                    ),
+                    vol.Optional(CONF_WEATHER_ENTITY): selector.EntitySelector(
+                        selector.EntitySelectorConfig(domain=WEATHER_DOMAIN)
+                    ),
+                }
             ),
         )
