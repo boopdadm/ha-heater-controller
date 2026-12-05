@@ -18,28 +18,3 @@ jobs:
         uses: hacs/action@main
         with:
           category: integration
-
-  notify-on-failure:
-    needs: validate
-    runs-on: ubuntu-latest
-    if: failure()
-    steps:
-      - name: Send email notification
-        uses: dawidd6/action-send-mail@v3
-        with:
-          server_address: ${{ secrets.MAIL_SERVER }}
-          server_port: ${{ secrets.MAIL_PORT }}
-          username: ${{ secrets.MAIL_USERNAME }}
-          password: ${{ secrets.MAIL_PASSWORD }}
-          from: GitHub Actions
-          to: ${{ secrets.MAIL_RECIPIENT }}
-          subject: Workflow Failed: Validate HACS
-          body: |
-            The Validate HACS workflow has failed.
-            
-            Repository: ${{ github.repository }}
-            Branch: ${{ github.ref_name }}
-            Commit: ${{ github.sha }}
-            Workflow: ${{ github.workflow }}
-            Run ID: ${{ github.run_id }}
-            Run URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
