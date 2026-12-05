@@ -19,25 +19,29 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up Smart Heater Controller from a config entry."""
     _LOGGER.debug("Setting up heater controller entry: %s", entry.entry_id)
 
-    # Initialize coordinator
-    coordinator = HeaterControllerCoordinator(
-        hass,
-        entry.data["name"],
-        entry.data["temperature_sensor"],
-        entry.data["switch"],
-        entry.data.get("power_sensor"),
-        entry.data.get("weather_entity"),
-    )
+    try:
+        # Initialize coordinator
+        coordinator = HeaterControllerCoordinator(
+            hass,
+            entry.data["name"],
+            entry.data["temperature_sensor"],
+            entry.data["switch"],
+            entry.data.get("power_sensor"),
+            entry.data.get("weather_entity"),
+        )
 
-    # Store coordinator
-    hass.data.setdefault(DOMAIN, {})[entry.entry_id] = coordinator
+        # Store coordinator
+        hass.data.setdefault(DOMAIN, {})[entry.entry_id] = coordinator
 
-    # Forward setup to climate platform
-    await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+        # Forward setup to climate platform
+        await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
 
-    entry.async_on_unload(entry.add_update_listener(_async_update_listener))
+        entry.async_on_unload(entry.add_update_listener(_async_update_listener))
 
-    return True
+        return True
+    except KeyError as err:
+        _LOGGER.error("Missing required configuration key: %s", err)
+        return False
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
