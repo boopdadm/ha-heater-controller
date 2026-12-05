@@ -97,7 +97,7 @@ class HeaterControllerClimateEntity(ClimateEntity, RestoreEntity):
     _attr_name = None
     _attr_supported_features = SUPPORT_FEATURES | ClimateEntityFeature.PRESET_MODE
     _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
-    _attr_hvac_modes = [HVACMode.HEAT, HVACMode.OFF]
+    _attr_hvac_modes = [HVACMode.HEAT, HVACMode.OFF, HVACMode.COOL]
     _attr_preset_modes = [MODE_ON, MODE_OFF, MODE_VACATION]
     _attr_hvac_mode = HVACMode.OFF
     _attr_preset_mode = MODE_OFF
@@ -115,6 +115,7 @@ class HeaterControllerClimateEntity(ClimateEntity, RestoreEntity):
         self.entry_id = entry_id
         self._config = config
         self.coordinator = coordinator
+        self._mode = MODE_HEAT  # Default to auto/heat mode
 
         # Configuration values
         self._temp_sensor = config[CONF_TEMP_SENSOR]
@@ -160,7 +161,13 @@ class HeaterControllerClimateEntity(ClimateEntity, RestoreEntity):
         self._freeze_active: bool = False
         self._window_active: bool = False
         self._fireplace_active: bool = False
-        self._mode: str = MODE_OFF
+        self._mode = MODE_HEAT  # Default to heat/auto mode
+        self._current_temp: float | None = None
+        self._heater_state: bool = False
+        self._freeze_active: bool = False
+        self._window_active: bool = False
+        self._fireplace_active: bool = False
+        self._mode = MODE_HEAT  # Default to heat mode
 
     async def async_added_to_hass(self) -> None:
         """Called when entity is added to hass."""
