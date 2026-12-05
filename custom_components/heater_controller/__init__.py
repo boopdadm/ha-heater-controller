@@ -11,6 +11,9 @@ from homeassistant.exceptions import ConfigEntryNotReady
 from .const import DOMAIN
 from .coordinator import HeaterControllerCoordinator
 
+# Import config_flow module to register the handler
+from . import config_flow  # noqa: F401
+
 _LOGGER = logging.getLogger(__name__)
 
 PLATFORMS = ["climate"]
