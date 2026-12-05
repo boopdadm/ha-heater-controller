@@ -1,3 +1,4 @@
 __pycache__/
 *.pyc
 .venv/
+custom_components/heater_controller/__pycache__/
