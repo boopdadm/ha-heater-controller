@@ -23,3 +23,28 @@ jobs:
           rsync -avz --delete \
             custom_components/heater_controller/ \
             ${{ secrets.HA_USER }}@${{ secrets.HA_HOST }}:${{ secrets.HA_PATH }}/custom_components/heater_controller/
+
+  notify-on-failure:
+    needs: deploy
+    runs-on: ubuntu-latest
+    if: failure()
+    steps:
+      - name: Send email notification
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: ${{ secrets.MAIL_SERVER }}
+          server_port: ${{ secrets.MAIL_PORT }}
+          username: ${{ secrets.MAIL_USERNAME }}
+          password: ${{ secrets.MAIL_PASSWORD }}
+          from: GitHub Actions
+          to: ${{ secrets.MAIL_RECIPIENT }}
+          subject: Workflow Failed: Deploy
+          body: |
+            The Deploy workflow has failed.
+            
+            Repository: ${{ github.repository }}
+            Branch: ${{ github.ref_name }}
+            Commit: ${{ github.sha }}
+            Workflow: ${{ github.workflow }}
+            Run ID: ${{ github.run_id }}
+            Run URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
