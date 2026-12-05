@@ -11,6 +11,9 @@ DEFAULT_WINDOW_DETECTION_WINDOW = 5  # minutes
 DEFAULT_FIREPLACE_DETECTION_THRESHOLD = 0.6  # °C per minute
 DEFAULT_FIREPLACE_DETECTION_WINDOW = 5  # minutes
 
+# Detection recovery options
+RECOVERY_AUTO = "auto"
+
 # Operating modes
 MODE_HEAT = "heat"
 MODE_OFF = "off"
