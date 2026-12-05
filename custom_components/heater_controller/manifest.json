@@ -9,5 +9,6 @@
   "dependencies": [],
   "iot_class": "local_polling",
   "requirements": [],
-  "translations": ["translations"]
+  "translations": ["translations"],
+  "homeassistant": "2024.10.0"
 }
