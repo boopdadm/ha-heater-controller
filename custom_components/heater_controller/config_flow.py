@@ -2,18 +2,20 @@
 
 from __future__ import annotations
 
-from typing import Any
+from collections.abc import Mapping
+from typing import Any, cast
 
 import voluptuous as vol
 from homeassistant.components.sensor import DOMAIN as SENSOR_DOMAIN
 from homeassistant.components.switch import DOMAIN as SWITCH_DOMAIN
 from homeassistant.components.weather import DOMAIN as WEATHER_DOMAIN
-from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_NAME
 from homeassistant.data_entry_flow import section
 from homeassistant.helpers import selector
 from homeassistant.helpers.schema_config_entry_flow import (
+    SchemaCommonFlowHandler,
     SchemaConfigFlowHandler,
+    SchemaFlowError,
     SchemaFlowFormStep,
 )
 
@@ -188,12 +190,37 @@ CONFIG_FLOW = {
     ),
 }
 
+OPTIONS_FLOW = {
+    "init": SchemaFlowFormStep(
+        BASIC_SCHEMA,
+        next_step="climate",
+    ),
+    "climate": SchemaFlowFormStep(
+        CLIMATE_SCHEMA,
+        next_step="freeze",
+    ),
+    "freeze": SchemaFlowFormStep(
+        FREEZE_SCHEMA,
+        next_step="window",
+    ),
+    "window": SchemaFlowFormStep(
+        WINDOW_SCHEMA,
+        next_step="fireplace",
+    ),
+    "fireplace": SchemaFlowFormStep(
+        FIREPLACE_SCHEMA,
+        next_step=None,  # Final step
+    ),
+}
+
 
 class HeaterControllerConfigFlow(SchemaConfigFlowHandler, domain=DOMAIN):
-    """Handle a config flow for Smart Heater Controller."""
+    """Handle a config or options flow for Smart Heater Controller."""
 
     config_flow = CONFIG_FLOW
+    options_flow = OPTIONS_FLOW
+    options_flow_reloads = True
 
-    def async_config_entry_title(self, options: dict[str, Any]) -> str:
+    def async_config_entry_title(self, options: Mapping[str, Any]) -> str:
         """Return config entry title."""
-        return options.get(CONF_NAME, "")
+        return cast(str, options.get(CONF_NAME, ""))
