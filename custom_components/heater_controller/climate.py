@@ -65,7 +65,11 @@ async def async_setup_entry(
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     """Set up the climate entity from a config entry."""
+    _LOGGER.debug("Setting up climate entity from config entry: %s", entry.entry_id)
+
     data = entry.data
+    _LOGGER.debug("Config data: %s", data)
+
     coordinator = HeaterControllerCoordinator(
         hass,
         data[CONF_NAME],
@@ -81,6 +85,7 @@ async def async_setup_entry(
         data,
         coordinator,
     )
+    _LOGGER.debug("Creating climate entity: %s", entity.entity_id)
     async_add_entities([entity])
 
 
