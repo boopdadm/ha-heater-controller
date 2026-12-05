@@ -10,6 +10,7 @@ from homeassistant.components.climate import (
     ClimateEntityFeature,
     HVACMode,
 )
+from homeassistant.helpers.restore_state import RestoreEntity
 from homeassistant.components.switch import DOMAIN as SWITCH_DOMAIN
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import ATTR_TEMPERATURE, UnitOfTemperature
@@ -89,7 +90,7 @@ async def async_setup_entry(
     async_add_entities([entity])
 
 
-class HeaterControllerClimateEntity(ClimateEntity):
+class HeaterControllerClimateEntity(ClimateEntity, RestoreEntity):
     """Represents a Smart Heater Controller climate entity."""
 
     _attr_has_entity_name = True
