@@ -3,7 +3,6 @@
   "name": "Smart Heater Controller",
   "codeowners": ["@boopdadm"],
   "config_flow": true,
-  "integration_type": "device",
   "iot_class": "local_polling",
   "version": "0.1.0",
   "documentation": "https://github.com/boopdadm/ha-heater-controller",
