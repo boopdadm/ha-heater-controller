@@ -1,0 +1,5 @@
+{
+  "hacs": "2024.6.0",
+  "name": "Smart Heater Controller",
+  "homeassistant": "2024.10.0"
+}
