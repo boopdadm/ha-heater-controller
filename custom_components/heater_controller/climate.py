@@ -389,7 +389,7 @@ class HeaterControllerClimateEntity(ClimateEntity, RestoreEntity):
             return MODE_ON
         if self._mode == MODE_OFF:
             return MODE_OFF
-        return None
+        return "none"  # Auto/heat mode
 
     @property
     def extra_state_attributes(self) -> dict:
