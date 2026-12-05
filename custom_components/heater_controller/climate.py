@@ -138,7 +138,7 @@ class HeaterControllerClimateEntity(ClimateEntity, RestoreEntity):
         self._fireplace_recovery = config.get(CONF_FIREPLACE_RECOVERY, RECOVERY_AUTO)
 
         # Set unique ID for entity management
-        self._attr_unique_id = f"{entry.entry_id}_heater"
+        self._attr_unique_id = f"{entry_id}_heater"
 
         # Detectors
         self._window_detector = TemperatureChangeDetector(
