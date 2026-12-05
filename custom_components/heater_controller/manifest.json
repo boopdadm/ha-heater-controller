@@ -5,14 +5,9 @@
   "documentation": "https://github.com/boopdadm/ha-heater-controller",
   "issue_tracker": "https://github.com/boopdadm/ha-heater-controller/issues",
   "codeowners": ["@boopdadm"],
-  "requirements": [],
-  "dependencies": [],
-  "ssdp": [],
-  "usb": [],
-  "zeroconf": [],
-  "homeassistant": "2024.10.0",
-  "integration_type": "device",
-  "iot_class": "local_polling",
   "config_flow": true,
+  "dependencies": [],
+  "iot_class": "local_polling",
+  "requirements": [],
   "translations": ["translations"]
 }
