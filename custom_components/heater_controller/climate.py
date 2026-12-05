@@ -95,9 +95,9 @@ class HeaterControllerClimateEntity(ClimateEntity, RestoreEntity):
 
     _attr_has_entity_name = True
     _attr_name = None
-    _attr_supported_features = SUPPORT_FEATURES
+    _attr_supported_features = SUPPORT_FEATURES | ClimateEntityFeature.PRESET_MODE
     _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
-    _attr_hvac_modes = [HVACMode.OFF, HVACMode.HEAT]
+    _attr_hvac_modes = [HVACMode.HEAT, HVACMode.OFF]
     _attr_preset_modes = [MODE_ON, MODE_OFF, MODE_VACATION]
     _attr_hvac_mode = HVACMode.OFF
     _attr_preset_mode = MODE_OFF
@@ -363,15 +363,25 @@ class HeaterControllerClimateEntity(ClimateEntity, RestoreEntity):
     @property
     def hvac_mode(self) -> HVACMode:
         """Return the current HVAC mode."""
-        if self._mode in [MODE_ON, MODE_HEAT]:
+        if self._mode == MODE_VACATION:
+            return HVACMode.OFF
+        if self._mode == MODE_ON:
+            return HVACMode.HEAT
+        if self._mode == MODE_OFF:
+            return HVACMode.OFF
+        if self._mode in [MODE_HEAT, "freeze_protect"]:
             return HVACMode.HEAT
         return HVACMode.OFF
 
     @property
     def preset_mode(self) -> str | None:
         """Return the current preset mode."""
-        if self._mode in [MODE_ON, MODE_OFF, MODE_VACATION]:
-            return self._mode
+        if self._mode == MODE_VACATION:
+            return MODE_VACATION
+        if self._mode == MODE_ON:
+            return MODE_ON
+        if self._mode == MODE_OFF:
+            return MODE_OFF
         return None
 
     @property
