@@ -1,0 +1,25 @@
+name: Deploy
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install SSH key
+        uses: shimhe/ssh-key-action@v1
+        with:
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          known_hosts: ${{ secrets.KNOWN_HOSTS }}
+
+      - name: Deploy via rsync
+        run: |
+          rsync -avz --delete \
+            custom_components/heater_controller/ \
+            ${{ secrets.HA_USER }}@${{ secrets.HA_HOST }}:${{ secrets.HA_PATH }}/custom_components/heater_controller/

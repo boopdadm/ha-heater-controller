@@ -385,6 +385,25 @@ A custom combined card (temp + target + power + outdoor forecast in one chart) r
 | 2026-12-05 | HACS distribution, public repo, no auto-discovery | User choices |
 | 2026-12-05 | UI config flow + optional YAML | Both requested |
 
+## Implementation Log
+
+| Date | File | Status | Notes |
+|------|------|--------|-------|
+| 2026-12-05 | `manifest.json` | ✅ | Integration metadata |
+| 2026-12-05 | `const.py` | ✅ | Constants and defaults |
+| 2026-12-05 | `config_flow.py` | ✅ | UI wizard for config and options |
+| 2026-12-05 | `coordinator.py` | ✅ | DataUpdateCoordinator skeleton |
+| 2026-12-05 | `detection.py` | ✅ | TemperatureChangeDetector class |
+| 2026-12-05 | `climate.py` | ✅ | HeaterControllerClimateEntity with priority table |
+| 2026-12-05 | `__init__.py` | ✅ | Entry point, setup/teardown |
+| 2026-12-05 | `translations/en.json` | ✅ | English strings |
+| 2026-12-05 | `translations/fr.json` | ✅ | French strings |
+| 2026-12-05 | `hacs.json` | ✅ | HACS distribution metadata |
+| 2026-12-05 | `.github/workflows/validate.yaml` | ✅ | HACS validation workflow |
+| 2026-12-05 | `.github/workflows/deploy.yaml` | ✅ | Deploy via rsync (placeholder) |
+| 2026-12-05 | `README.md` | ✅ | Installation and usage guide |
+| 2026-12-05 | `SPECIFICATION.md` | ✅ | Full feature spec with decisions log |
+
 ---
 
 ## References

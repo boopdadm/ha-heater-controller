@@ -1,0 +1,129 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "data": {
+          "name": "Name"
+        },
+        "title": "Add New Heater",
+        "description": "Enter a name for this heater controller."
+      },
+      "entity": {
+        "data": {
+          "temperature_sensor": "Temperature Sensor",
+          "switch": "Smart Plug Switch",
+          "power_sensor": "Power Sensor (optional)",
+          "weather_entity": "Weather Entity (optional)"
+        },
+        "title": "Select Entities",
+        "description": "Select the temperature sensor and smart plug for this heater."
+      },
+      "climate": {
+        "data": {
+          "target_temp": "Target Temperature",
+          "hysteresis": "Hysteresis"
+        },
+        "title": "Climate Settings",
+        "description": "Configure temperature control parameters."
+      },
+      "freeze": {
+        "data": {
+          "freeze_threshold": "Freeze Protection Threshold"
+        },
+        "title": "Freeze Protection",
+        "description": "Set the temperature below which freeze protection activates."
+      },
+      "window": {
+        "data": {
+          "window_detection_enabled": "Enable Window Detection",
+          "window_threshold": "Window Detection Threshold",
+          "window_window": "Detection Window",
+          "window_recovery": "Recovery Mode"
+        },
+        "title": "Window Detection",
+        "description": "Configure automatic heating hold when a window is detected open."
+      },
+      "fireplace": {
+        "data": {
+          "fireplace_detection_enabled": "Enable Fireplace Detection",
+          "fireplace_threshold": "Fireplace Detection Threshold",
+          "fireplace_window": "Detection Window",
+          "fireplace_recovery": "Recovery Mode"
+        },
+        "title": "Fireplace Detection",
+        "description": "Configure automatic heating hold when a fireplace is active."
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to the device.",
+      "invalid_auth": "Invalid authentication.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "Device is already configured.",
+      "already_in_progress": "Configuration is already in progress."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "description": "Configure heater settings."
+      },
+      "climate": {
+        "data": {
+          "target_temp": "Target Temperature",
+          "hysteresis": "Hysteresis"
+        },
+        "title": "Climate Settings"
+      },
+      "freeze": {
+        "data": {
+          "freeze_threshold": "Freeze Protection Threshold"
+        },
+        "title": "Freeze Protection"
+      },
+      "window": {
+        "data": {
+          "window_detection_enabled": "Enable Window Detection",
+          "window_threshold": "Window Detection Threshold",
+          "window_window": "Detection Window",
+          "window_recovery": "Recovery Mode"
+        },
+        "title": "Window Detection"
+      },
+      "fireplace": {
+        "data": {
+          "fireplace_detection_enabled": "Enable Fireplace Detection",
+          "fireplace_threshold": "Fireplace Detection Threshold",
+          "fireplace_window": "Detection Window",
+          "fireplace_recovery": "Recovery Mode"
+        },
+        "title": "Fireplace Detection"
+      }
+    }
+  },
+  "entity": {
+    "climate": {
+      "heater_controller": {
+        "name": "Heater",
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "heat": "Auto",
+              "on": "Force On",
+              "off": "Force Off",
+              "vacation": "Vacation"
+            }
+          },
+          "hvac_mode": {
+            "state": {
+              "heat": "Heating",
+              "off": "Off"
+            }
+          }
+        }
+      }
+    }
+  }
+}

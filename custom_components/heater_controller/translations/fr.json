@@ -1,0 +1,129 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "data": {
+          "name": "Nom"
+        },
+        "title": "Ajouter un chauffage",
+        "description": "Entrez un nom pour ce contrôleur de chauffage."
+      },
+      "entity": {
+        "data": {
+          "temperature_sensor": "Capteur de température",
+          "switch": "Prise intelligente",
+          "power_sensor": "Capteur de puissance (optionnel)",
+          "weather_entity": "Météo (optionnel)"
+        },
+        "title": "Sélectionner les entités",
+        "description": "Sélectionnez le capteur de température et la prise intelligente pour ce chauffage."
+      },
+      "climate": {
+        "data": {
+          "target_temp": "Température cible",
+          "hysteresis": "Hystérésis"
+        },
+        "title": "Paramètres de climatisation",
+        "description": "Configurez les paramètres de contrôle de température."
+      },
+      "freeze": {
+        "data": {
+          "freeze_threshold": "Seuil de protection anti-gel"
+        },
+        "title": "Protection anti-gel",
+        "description": "Définissez la température en dessous de laquelle la protection anti-gel s'active."
+      },
+      "window": {
+        "data": {
+          "window_detection_enabled": "Activer la détection de fenêtre",
+          "window_threshold": "Seuil de détection de fenêtre",
+          "window_window": "Temps de détection",
+          "window_recovery": "Mode de reprise"
+        },
+        "title": "Détection de fenêtre",
+        "description": "Configurez l'arrêt automatique du chauffage lorsqu'une fenêtre est détectée ouverte."
+      },
+      "fireplace": {
+        "data": {
+          "fireplace_detection_enabled": "Activer la détection de cheminée",
+          "fireplace_threshold": "Seuil de détection de cheminée",
+          "fireplace_window": "Temps de détection",
+          "fireplace_recovery": "Mode de reprise"
+        },
+        "title": "Détection de cheminée",
+        "description": "Configurez l'arrêt automatique du chauffage lorsqu'une cheminée est active."
+      }
+    },
+    "error": {
+      "cannot_connect": "Échec de la connexion à l'appareil.",
+      "invalid_auth": "Authentification invalide.",
+      "unknown": "Erreur inattendue."
+    },
+    "abort": {
+      "already_configured": "L'appareil est déjà configuré.",
+      "already_in_progress": "La configuration est déjà en cours."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "description": "Configurez les paramètres du chauffage."
+      },
+      "climate": {
+        "data": {
+          "target_temp": "Température cible",
+          "hysteresis": "Hystérésis"
+        },
+        "title": "Paramètres de climatisation"
+      },
+      "freeze": {
+        "data": {
+          "freeze_threshold": "Seuil de protection anti-gel"
+        },
+        "title": "Protection anti-gel"
+      },
+      "window": {
+        "data": {
+          "window_detection_enabled": "Activer la détection de fenêtre",
+          "window_threshold": "Seuil de détection de fenêtre",
+          "window_window": "Temps de détection",
+          "window_recovery": "Mode de reprise"
+        },
+        "title": "Détection de fenêtre"
+      },
+      "fireplace": {
+        "data": {
+          "fireplace_detection_enabled": "Activer la détection de cheminée",
+          "fireplace_threshold": "Seuil de détection de cheminée",
+          "fireplace_window": "Temps de détection",
+          "fireplace_recovery": "Mode de reprise"
+        },
+        "title": "Détection de cheminée"
+      }
+    }
+  },
+  "entity": {
+    "climate": {
+      "heater_controller": {
+        "name": "Chauffage",
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "heat": "Auto",
+              "on": "Forcer ON",
+              "off": "Forcer OFF",
+              "vacation": "Vacances"
+            }
+          },
+          "hvac_mode": {
+            "state": {
+              "heat": "Chauffage",
+              "off": "Arrêt"
+            }
+          }
+        }
+      }
+    }
+  }
+}

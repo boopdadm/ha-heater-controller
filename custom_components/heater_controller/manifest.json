@@ -1,0 +1,16 @@
+{
+  "domain": "heater_controller",
+  "name": "Smart Heater Controller",
+  "version": "0.1.0",
+  "documentation": "https://github.com/boopdadm/ha-heater-controller",
+  "issue_tracker": "https://github.com/boopdadm/ha-heater-controller/issues",
+  "codeowners": ["@boopdadm"],
+  "requirements": [],
+  "dependencies": [],
+  "ssdp": [],
+  "usb": [],
+  "zeroconf": [],
+  "homeassistant": "2024.10.0",
+  "integration_type": "device",
+  "iot_class": "local_polling"
+}
