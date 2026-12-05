@@ -47,6 +47,9 @@ from .const import (
     DOMAIN,
     FREEZE_RECOVERY_MARGIN,
     MODE_HEAT,
+    MODE_ON,
+    MODE_OFF,
+    MODE_VACATION,
     RECOVERY_AUTO,
 )
 from .coordinator import HeaterControllerCoordinator
@@ -115,7 +118,6 @@ class HeaterControllerClimateEntity(ClimateEntity, RestoreEntity):
         self.entry_id = entry_id
         self._config = config
         self.coordinator = coordinator
-        self._mode = MODE_HEAT  # Default to auto/heat mode
 
         # Configuration values
         self._temp_sensor = config[CONF_TEMP_SENSOR]
@@ -156,12 +158,6 @@ class HeaterControllerClimateEntity(ClimateEntity, RestoreEntity):
         )
 
         # Internal state
-        self._current_temp: float | None = None
-        self._heater_state: bool = False
-        self._freeze_active: bool = False
-        self._window_active: bool = False
-        self._fireplace_active: bool = False
-        self._mode = MODE_HEAT  # Default to heat/auto mode
         self._mode = MODE_HEAT  # Default to heat mode
         self._current_temp: float | None = None
         self._heater_state: bool = False
@@ -270,7 +266,7 @@ class HeaterControllerClimateEntity(ClimateEntity, RestoreEntity):
             return
 
         # Priority 2: Mode override
-        if self._mode == MODE_OFF or self._mode == MODE_VACATION:
+        if self._mode in [MODE_OFF, MODE_VACATION]:
             self._heater_state = False
             return
 
