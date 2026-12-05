@@ -8,7 +8,7 @@ import time
 
 from homeassistant.core import HomeAssistant
 
-from .const import RECOVERY_AUTO, RECOVERY_MANUAL
+from .const import RECOVERY_AUTO
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -24,13 +24,12 @@ class TemperatureChangeDetector:
         name: str,
         threshold_per_minute: float,
         window_minutes: int,
-        recovery_mode: str,
     ) -> None:
         """Initialize the detector."""
         self.name = name
         self.threshold_per_minute = threshold_per_minute
         self.window_minutes = window_minutes
-        self.recovery_mode = recovery_mode
+        self.recovery_mode = RECOVERY_AUTO
 
         # Sliding window of samples: (timestamp, temperature)
         self._samples: deque[Sample] = deque()
@@ -72,13 +71,12 @@ class TemperatureChangeDetector:
             # Fireplace detection: rate must be above threshold (more positive)
             is_active = rate > self.threshold_per_minute
 
-        # Update current state
+        # Update current state (auto recovery only)
         if is_active:
             self._current_state = True
-        elif self.recovery_mode == RECOVERY_AUTO:
+        else:
             # Auto recovery: event deactivates when rate returns to normal
             self._current_state = False
-        # Manual recovery: stays active until external reset
 
         return self._current_state
 
@@ -87,7 +85,7 @@ class TemperatureChangeDetector:
         return self._current_state
 
     def reset(self) -> None:
-        """Reset the detector (for manual recovery)."""
+        """Reset the detector."""
         self._current_state = False
         self._samples.clear()
 
@@ -105,7 +103,3 @@ class TemperatureChangeDetector:
             return None
 
         return (last_temp - first_temp) / time_diff_minutes
-
-    def set_recovery_mode(self, mode: str) -> None:
-        """Update recovery mode."""
-        self.recovery_mode = mode

@@ -26,7 +26,6 @@ from .const import (
     ATTR_POWER_CONSUMPTION,
     ATTR_WINDOW_OPEN,
     CONF_FIREPLACE_DETECTION_ENABLED,
-    CONF_FIREPLACE_RECOVERY,
     CONF_FIREPLACE_THRESHOLD,
     CONF_FIREPLACE_WINDOW,
     CONF_FREEZE_THRESHOLD,
@@ -38,19 +37,14 @@ from .const import (
     CONF_TARGET_TEMP,
     CONF_WEATHER_ENTITY,
     CONF_WINDOW_DETECTION_ENABLED,
-    CONF_WINDOW_RECOVERY,
     CONF_WINDOW_THRESHOLD,
     CONF_WINDOW_WINDOW,
     DEFAULT_FREEZE_THRESHOLD,
     DEFAULT_HYSTERESIS,
     DEFAULT_TARGET_TEMP,
     DOMAIN,
-    FREEZE_RECOVERY_MARGIN,
     MODE_HEAT,
-    MODE_ON,
     MODE_OFF,
-    MODE_VACATION,
-    RECOVERY_AUTO,
 )
 from .coordinator import HeaterControllerCoordinator
 from .detection import TemperatureChangeDetector
@@ -133,12 +127,10 @@ class HeaterControllerClimateEntity(ClimateEntity, RestoreEntity):
         self._window_enabled = config.get(CONF_WINDOW_DETECTION_ENABLED, True)
         self._window_threshold = config.get(CONF_WINDOW_THRESHOLD, -0.4)
         self._window_window = config.get(CONF_WINDOW_WINDOW, 5)
-        self._window_recovery = config.get(CONF_WINDOW_RECOVERY, RECOVERY_AUTO)
 
         self._fireplace_enabled = config.get(CONF_FIREPLACE_DETECTION_ENABLED, False)
         self._fireplace_threshold = config.get(CONF_FIREPLACE_THRESHOLD, 0.6)
         self._fireplace_window = config.get(CONF_FIREPLACE_WINDOW, 5)
-        self._fireplace_recovery = config.get(CONF_FIREPLACE_RECOVERY, RECOVERY_AUTO)
 
         # Set unique ID for entity management
         self._attr_unique_id = f"{entry_id}_heater"
@@ -148,13 +140,11 @@ class HeaterControllerClimateEntity(ClimateEntity, RestoreEntity):
             f"{self._config[CONF_NAME]}_window",
             self._window_threshold,
             self._window_window,
-            self._window_recovery,
         )
         self._fireplace_detector = TemperatureChangeDetector(
             f"{self._config[CONF_NAME]}_fireplace",
             self._fireplace_threshold,
             self._fireplace_window,
-            self._fireplace_recovery,
         )
 
         # Internal state
@@ -222,9 +212,8 @@ class HeaterControllerClimateEntity(ClimateEntity, RestoreEntity):
         # Update detectors
         self._window_active = self._window_enabled and self._window_detector.add_sample(temp)
         if self._fireplace_enabled:
-            self._fireplace_active = self._fireplace_detector.add_sample(temp)
-        else:
-            self._fireplace_active = False
+            self._fireplace_detector.add_sample(temp)
+        self._fireplace_active = self._fireplace_enabled and self._fireplace_detector.is_active()
 
         # Check freeze protection
         self._freeze_active = temp < self._freeze_threshold
@@ -262,16 +251,11 @@ class HeaterControllerClimateEntity(ClimateEntity, RestoreEntity):
         # Priority 1: Freeze protection (always active)
         if self._freeze_active:
             self._heater_state = True
-            self._mode = "freeze_protect"
             return
 
         # Priority 2: Mode override
-        if self._mode in [MODE_OFF, MODE_VACATION]:
+        if self._mode == MODE_OFF:
             self._heater_state = False
-            return
-
-        if self._mode == MODE_ON:
-            self._heater_state = True
             return
 
         # Priority 3: Heat mode with detection
@@ -288,8 +272,6 @@ class HeaterControllerClimateEntity(ClimateEntity, RestoreEntity):
                     self._heater_state = False
                 # else: keep current state
 
-        self._mode = MODE_HEAT
-
     async def async_set_hvac_mode(self, hvac_mode: HVACMode) -> None:
         """Set new target hvac mode."""
         if hvac_mode == HVACMode.HEAT:
@@ -302,17 +284,6 @@ class HeaterControllerClimateEntity(ClimateEntity, RestoreEntity):
         self.async_write_ha_state()
 
         # Apply the state to the switch
-        await self._apply_heater_state()
-
-    async def async_set_preset_mode(self, preset_mode: str) -> None:
-        """Set new preset mode."""
-        if preset_mode not in [MODE_ON, MODE_OFF, MODE_VACATION]:
-            _LOGGER.warning("Invalid preset mode: %s", preset_mode)
-            return
-
-        self._mode = preset_mode
-        self._update_heater_state()
-        self.async_write_ha_state()
         await self._apply_heater_state()
 
     async def async_set_temperature(self, **kwargs) -> None:

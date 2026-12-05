@@ -10,9 +10,8 @@ any YAML automations.
 ## Features
 
 - **Automatic temperature control** with configurable hysteresis (default ±0.5 °C)
-- **Operating modes**: `heat` (auto), `on` (forced on), `off` (forced off), `vacation`
-- **Freeze protection**: always active — turns the heater on below a configurable threshold,
-  even in `off`/`vacation` mode
+- **Operating modes**: `heat` (auto), `off` (forced off)
+- **Freeze protection**: always active — turns the heater on below a configurable threshold
 - **Window/door detection**: holds heating off while the room cools rapidly (open window)
 - **Fireplace detection**: holds heating off while the room warms rapidly (fire going)
 - **Multiple independent heaters**, each with its own sensor, plug, and settings
@@ -54,12 +53,11 @@ priority table:
 | Priority | Condition                          | Action       |
 |----------|------------------------------------|--------------|
 | 1        | temp < freeze threshold            | heater ON    |
-| 2        | mode is `off` or `vacation`        | heater OFF   |
-| 3        | mode is `on`                       | heater ON    |
-| 4        | mode is `heat`, window/fireplace detected | heater OFF (hold) |
-| 5        | mode is `heat`, temp in [target−h, target+h] | keep state |
-| 6        | mode is `heat`, temp < target−h    | heater ON    |
-| 7        | mode is `heat`, temp > target+h    | heater OFF   |
+| 2        | mode is `off`                      | heater OFF   |
+| 3        | mode is `heat`, window/fireplace detected | heater OFF (hold) |
+| 4        | mode is `heat`, temp in [target−h, target+h] | keep state |
+| 5        | mode is `heat`, temp < target−h    | heater ON    |
+| 6        | mode is `heat`, temp > target+h    | heater OFF   |
 
 `h` is the hysteresis. The hysteresis band prevents the heater from switching on/off
 rapidly.

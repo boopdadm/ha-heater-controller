@@ -56,15 +56,12 @@ A custom Home Assistant integration that provides intelligent climate control fo
 | Mode | Behavior |
 |------|----------|
 | `heat` (Auto) | Automatic temperature control based on target |
-| `on` (Force On) | Heater always ON (override) |
 | `off` (Force Off) | Heater always OFF (override) |
-| `vacation` | Heater stays OFF; freeze protection remains active (see below) |
 
 #### 3. Freeze Protection
-- **Always active** - overrides all modes including `off` and `vacation`
+- **Always active** - overrides `off` mode
 - User-configurable threshold per heater (default: 5°C)
 - When temperature drops below threshold, heater turns ON regardless of mode
-- While in `vacation` mode, the heater runs ONLY for freeze protection (it turns off again once temperature rises back above the threshold + a small recovery margin, e.g. +1°C)
 
 #### 4. Window/Door Open Detection
 - Detects rapid temperature **drop** (rate of change, default: -0.4°C per minute, evaluated over a 5-minute sliding window)
@@ -106,7 +103,7 @@ A custom Home Assistant integration that provides intelligent climate control fo
 #### 8. Modes (Comfort/Eco)
 - Pre-defined temperature profiles
 - Quick switching between modes
-- Skipped for now (by user decision)
+- Not planned (by user decision)
 
 #### 9. Weekly Schedule
 - Hourly temperature targets / mode scheduling
@@ -207,7 +204,7 @@ ha-heater-controller/
 #### `HeaterControllerClimateEntity`
 Main climate entity class that:
 - Extends `ClimateEntity` from Home Assistant
-- Modes: `heat`, `on`, `off`, `vacation`
+- Modes: `heat`, `off`
 - Manages heater state based on temperature readings
 - Implements hysteresis logic
 - Monitors freeze protection (always active)
@@ -234,16 +231,11 @@ DataUpdateCoordinator that:
 target = configured target temperature
 h = hysteresis
 freeze_on = temp < freeze_threshold
-freeze_off = freeze_on and temp >= freeze_threshold + RECOVERY_MARGIN (1°C)
 
 if freeze_on:                       # highest priority, always
     heater -> ON
 elif mode == off:
     heater -> OFF
-elif mode == vacation:
-    heater -> OFF                   # only freeze protection can turn it on
-elif mode == on:
-    heater -> ON
 elif mode == heat:
     if window_open_active:          # hold off while window open
         heater -> OFF
@@ -260,13 +252,12 @@ elif mode == heat:
 
 | Priority | Condition | Result |
 |----------|-----------|--------|
-| 1 | temp < freeze_threshold | ON (all modes) |
-| 2 | mode = off or vacation | OFF |
-| 3 | mode = on | ON |
-| 4 | mode = heat, window/fireplace active | OFF (hold) |
-| 5 | mode = heat, temp in [target-h, target+h] | keep current state |
-| 6 | mode = heat, temp < target-h | ON |
-| 7 | mode = heat, temp > target+h | OFF |
+| 1 | temp < freeze_threshold | ON |
+| 2 | mode = off | OFF |
+| 3 | mode = heat, window/fireplace active | OFF (hold) |
+| 4 | mode = heat, temp in [target-h, target+h] | keep current state |
+| 5 | mode = heat, temp < target-h | ON |
+| 6 | mode = heat, temp > target+h | OFF |
 
 ---
 
@@ -279,8 +270,6 @@ The integration works with Home Assistant's built-in climate card:
 type: thermostat
 entity: climate.yourte_heater
 ```
-
-The `vacation` mode will appear as an additional preset/operation mode in the thermostat card.
 
 ### Suggested Dashboard (built-in cards only)
 
@@ -334,9 +323,9 @@ A custom combined card (temp + target + power + outdoor forecast in one chart) r
 ## Testing Requirements
 
 ### Unit Tests
-- Control logic priority table (freeze > off/vacation > on > heat)
+- Control logic priority table (freeze > off > heat)
 - Hysteresis logic (on/off thresholds, keep-state in band)
-- Freeze protection override (including vacation mode)
+- Freeze protection override
 - Window detection algorithm (rate threshold, window, auto/manual recovery)
 - Fireplace detection algorithm
 
@@ -346,8 +335,6 @@ A custom combined card (temp + target + power + outdoor forecast in one chart) r
 
 ### Manual Testing Checklist
 - [ ] Temperature-based on/off cycling around target
-- [ ] Manual mode override (on/off)
-- [ ] Vacation mode (off except freeze)
 - [ ] Freeze protection activation
 - [ ] Window detection trigger & recovery
 - [ ] Fireplace detection trigger & recovery
@@ -377,13 +364,14 @@ A custom combined card (temp + target + power + outdoor forecast in one chart) r
 | 2026-12-05 | Climate platform integration | Native HA UI, modes, thermostat card |
 | 2026-12-05 | Temperature-based hysteresis (not time-based) | User choice; simpler and sufficient |
 | 2026-12-05 | No coupling between heaters | Each heater controlled independently |
-| 2026-12-05 | Freeze protection overrides all modes | Safety first |
+| 2026-12-05 | Freeze protection overrides off mode | Safety first |
 | 2026-12-05 | Skip Comfort/Eco modes, weekly schedule, presence, weather preheat for now | Defer to later versions |
 | 2026-12-05 | No notifications | User decision |
-| 2026-12-05 | Vacation mode added (freeze protection only) | User request |
+| 2026-12-05 | Simplified to only heat/off modes | User decision |
 | 2026-12-05 | Power graph via built-in cards first | Simpler; custom combined card deferred |
 | 2026-12-05 | HACS distribution, public repo, no auto-discovery | User choices |
 | 2026-12-05 | UI config flow + optional YAML | Both requested |
+| 2026-12-05 | Auto-only recovery for window/fireplace detection | Simplification |
 
 ## Implementation Log
 
