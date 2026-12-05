@@ -90,7 +90,7 @@ class HeaterControllerClimateEntity(ClimateEntity):
     _attr_has_entity_name = True
     _attr_name = None
     _attr_supported_features = SUPPORT_FEATURES
-    _attr_temperature_unit = UnitOfTemperature.CELSIUS
+    _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_hvac_modes = [HVACMode.OFF, HVACMode.HEAT]
     _attr_preset_modes = [MODE_ON, MODE_OFF, MODE_VACATION]
     _attr_hvac_mode = HVACMode.OFF
@@ -332,13 +332,23 @@ class HeaterControllerClimateEntity(ClimateEntity):
             )
 
     @property
-    def current_temperature(self) -> float | None:
+    def native_current_temperature(self) -> float | None:
         """Return the current temperature."""
         return self._current_temp
 
     @property
-    def target_temperature(self) -> float | None:
+    def native_target_temperature(self) -> float | None:
         """Return the target temperature."""
+        return self._target_temp
+
+    @property
+    def current_temperature(self) -> float | None:
+        """Return the current temperature (legacy property)."""
+        return self._current_temp
+
+    @property
+    def target_temperature(self) -> float | None:
+        """Return the target temperature (legacy property)."""
         return self._target_temp
 
     @property
