@@ -11,5 +11,6 @@
   "requirements": [],
   "translations": ["translations"],
   "homeassistant": "2024.10.0",
-  "platforms": ["climate"]
+  "platforms": ["climate"],
+  "categories": ["climate"]
 }
