@@ -55,7 +55,11 @@ from .detection import TemperatureChangeDetector
 _LOGGER = logging.getLogger(__name__)
 
 # ClimateEntityFeature
-SUPPORT_FEATURES = ClimateEntityFeature.TURN_OFF | ClimateEntityFeature.TURN_ON
+SUPPORT_FEATURES = (
+    ClimateEntityFeature.TURN_OFF
+    | ClimateEntityFeature.TURN_ON
+    | ClimateEntityFeature.TARGET_TEMPERATURE
+)
 
 
 async def async_setup_entry(
