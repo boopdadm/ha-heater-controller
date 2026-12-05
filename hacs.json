@@ -1,9 +1,3 @@
 {
-  "domain": "heater_controller",
-  "name": "Smart Heater Controller",
-  "config_flow": true,
-  "iot_class": "local_polling",
-  "version": "0.1.0",
-  "documentation": "https://github.com/boopdadm/ha-heater-controller",
-  "issue_tracker": "https://github.com/boopdadm/ha-heater-controller/issues"
+  "name": "Smart Heater Controller"
 }
