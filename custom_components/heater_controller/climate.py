@@ -97,10 +97,10 @@ class HeaterControllerClimateEntity(ClimateEntity, RestoreEntity):
     _attr_name = None
     _attr_supported_features = SUPPORT_FEATURES | ClimateEntityFeature.PRESET_MODE
     _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
-    _attr_hvac_modes = [HVACMode.HEAT, HVACMode.OFF, HVACMode.COOL]
-    _attr_preset_modes = [MODE_ON, MODE_OFF, MODE_VACATION]
+    _attr_hvac_modes = [HVACMode.HEAT, HVACMode.OFF]
+    _attr_preset_modes = [MODE_ON, MODE_OFF, MODE_VACATION, "none"]
     _attr_hvac_mode = HVACMode.OFF
-    _attr_preset_mode = MODE_OFF
+    _attr_preset_mode = "none"
     _attr_min_temp = 5.0
     _attr_max_temp = 30.0
     _attr_target_temperature_step = 0.5
