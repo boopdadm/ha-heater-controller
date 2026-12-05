@@ -8,6 +8,7 @@ import time
 from homeassistant.components.climate import (
     ClimateEntity,
     ClimateEntityFeature,
+    HVACAction,
     HVACMode,
 )
 from homeassistant.helpers.restore_state import RestoreEntity
@@ -46,9 +47,6 @@ from .const import (
     DOMAIN,
     FREEZE_RECOVERY_MARGIN,
     MODE_HEAT,
-    MODE_OFF,
-    MODE_ON,
-    MODE_VACATION,
     RECOVERY_AUTO,
 )
 from .coordinator import HeaterControllerCoordinator
@@ -95,12 +93,10 @@ class HeaterControllerClimateEntity(ClimateEntity, RestoreEntity):
 
     _attr_has_entity_name = True
     _attr_name = None
-    _attr_supported_features = SUPPORT_FEATURES | ClimateEntityFeature.PRESET_MODE
+    _attr_supported_features = SUPPORT_FEATURES
     _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_hvac_modes = [HVACMode.HEAT, HVACMode.OFF]
-    _attr_preset_modes = [MODE_ON, MODE_OFF, MODE_VACATION, "none"]
     _attr_hvac_mode = HVACMode.OFF
-    _attr_preset_mode = "none"
     _attr_min_temp = 5.0
     _attr_max_temp = 30.0
     _attr_target_temperature_step = 0.5
@@ -162,12 +158,12 @@ class HeaterControllerClimateEntity(ClimateEntity, RestoreEntity):
         self._window_active: bool = False
         self._fireplace_active: bool = False
         self._mode = MODE_HEAT  # Default to heat/auto mode
+        self._mode = MODE_HEAT  # Default to heat mode
         self._current_temp: float | None = None
         self._heater_state: bool = False
         self._freeze_active: bool = False
         self._window_active: bool = False
         self._fireplace_active: bool = False
-        self._mode = MODE_HEAT  # Default to heat mode
 
     async def async_added_to_hass(self) -> None:
         """Called when entity is added to hass."""
@@ -370,26 +366,16 @@ class HeaterControllerClimateEntity(ClimateEntity, RestoreEntity):
     @property
     def hvac_mode(self) -> HVACMode:
         """Return the current HVAC mode."""
-        if self._mode == MODE_VACATION:
-            return HVACMode.OFF
-        if self._mode == MODE_ON:
-            return HVACMode.HEAT
-        if self._mode == MODE_OFF:
-            return HVACMode.OFF
         if self._mode in [MODE_HEAT, "freeze_protect"]:
             return HVACMode.HEAT
         return HVACMode.OFF
 
     @property
-    def preset_mode(self) -> str | None:
-        """Return the current preset mode."""
-        if self._mode == MODE_VACATION:
-            return MODE_VACATION
-        if self._mode == MODE_ON:
-            return MODE_ON
-        if self._mode == MODE_OFF:
-            return MODE_OFF
-        return "none"  # Auto/heat mode
+    def hvac_action(self) -> str | None:
+        """Return the current running hvac operation."""
+        if self._heater_state:
+            return HVACAction.HEATING
+        return HVACAction.IDLE
 
     @property
     def extra_state_attributes(self) -> dict:
